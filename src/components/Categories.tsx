@@ -1,5 +1,5 @@
 import { User } from '../types'
-import brainIcon from '../assets/brain-svgrepo-com.svg'
+import brainIcon from '../assets/testing.svg'
 
 interface CategoriesProps {
   onSelectCategory: (category: string) => void
