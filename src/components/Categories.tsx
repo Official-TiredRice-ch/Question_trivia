@@ -1,4 +1,3 @@
-import { questions } from '../data/questions'
 import { User } from '../types'
 
 interface CategoriesProps {
@@ -17,10 +16,6 @@ export default function Categories({ onSelectCategory, onBack, user }: Categorie
     { name: 'Community', icon: '🤝', color: '#EC4899', desc: 'Civic responsibility' },
     { name: 'Fun Trivia', icon: '🎯', color: '#14B8A6', desc: 'Random interesting facts' }
   ]
-
-  const getQuestionCount = (category: string) => {
-    return questions.filter(q => q.category === category).length
-  }
 
   const isCategoryCompleted = (category: string) => {
     return user.completedCategories.includes(category)

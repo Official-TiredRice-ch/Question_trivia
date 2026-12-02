@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { User } from '../types'
-import { getQuizStats, exportData, resetDatabase, saveUser } from '../utils/database'
+import { getQuizStats, exportData, resetDatabase } from '../utils/database'
 
 interface ProfileProps {
   onBack: () => void
@@ -10,7 +10,6 @@ interface ProfileProps {
 
 export default function Profile({ onBack, user, updateUserName }: ProfileProps) {
   const [stats, setStats] = useState<any>(null)
-  const [showExportDialog, setShowExportDialog] = useState(false)
   const [editingName, setEditingName] = useState(false)
   const [newName, setNewName] = useState(user.name)
 
@@ -26,7 +25,6 @@ export default function Profile({ onBack, user, updateUserName }: ProfileProps) 
     return 'KNOWLEDGE SEEKER'
   }
 
-  const xpForNextLevel = user.level * 1000
   const currentLevelXP = user.xp % 1000
   const xpProgress = (currentLevelXP / 1000) * 100
 
@@ -38,7 +36,6 @@ export default function Profile({ onBack, user, updateUserName }: ProfileProps) 
     a.href = url
     a.download = `brainbayan-backup-${new Date().toISOString().split('T')[0]}.json`
     a.click()
-    setShowExportDialog(false)
   }
 
   const handleReset = () => {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { questions } from '../data/questions'
 import { saveQuizResult, updateCommunityProgress } from '../utils/database'
 import { User } from '../types'
