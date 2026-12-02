@@ -30,10 +30,17 @@ export default function Quiz({ category, onBack, addXP, addBadge, updateStreak, 
   // Get ALL questions for this category
   const allCategoryQuestions = questions.filter(q => q.category === category)
   
-  // Pick 3 random questions from the 100
+  // For Hidden category: use all 50 questions, for others: pick 3 random questions
   const [quizQuestions] = useState(() => {
-    const shuffled = [...allCategoryQuestions].sort(() => Math.random() - 0.5)
-    return shuffled.slice(0, 3)
+    const isHiddenCategory = category.includes('Hidden')
+    if (isHiddenCategory) {
+      // Return all 50 questions for the Ultimate Challenge
+      return allCategoryQuestions
+    } else {
+      // Pick 3 random questions from the 100 for regular categories
+      const shuffled = [...allCategoryQuestions].sort(() => Math.random() - 0.5)
+      return shuffled.slice(0, 3)
+    }
   })
 
   const currentQuestion = quizQuestions[currentQuestionIndex]
@@ -134,7 +141,7 @@ export default function Quiz({ category, onBack, addXP, addBadge, updateStreak, 
         
         // Open Rick Roll in new tab after 2 seconds
         setTimeout(() => {
-          window.open('https://youtu.be/tIhL2KHVdgE?list=RDGMEMXdNDEg4wQ96My0DhjI-cIg', '_blank')
+          window.open('https://youtu.be/sDpV93_BQWU?list=RDGMEMXdNDEg4wQ96My0DhjI-cIg', '_blank')
         }, 2000)
       }
       

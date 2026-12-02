@@ -1,4 +1,5 @@
 import { User } from '../types'
+import brainIcon from '../assets/brain-svgrepo-com.svg'
 
 interface CategoriesProps {
   onSelectCategory: (category: string) => void
@@ -105,7 +106,17 @@ export default function Categories({ onSelectCategory, onBack, user }: Categorie
               animation: 'pulse 3s infinite'
             }}
           >
-            <div className="category-icon">🔥</div>
+            <div className="category-icon">
+              <img 
+                src={brainIcon} 
+                alt="Brain" 
+                style={{ 
+                  width: '60px', 
+                  height: '60px', 
+                  filter: 'drop-shadow(0 0 10px #FFD700)'
+                }} 
+              />
+            </div>
             <div className="category-name" style={{ color: '#FFD700' }}>
               ULTIMATE CHALLENGE
             </div>
@@ -113,7 +124,7 @@ export default function Categories({ onSelectCategory, onBack, user }: Categorie
               Only the best can enter!
             </div>
             <div className="category-info" style={{ marginTop: '10px', fontWeight: 'bold', color: '#FFD700' }}>
-              3 Random Questions
+              50 Ultimate Questions
             </div>
           </div>
         )}
